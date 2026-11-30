@@ -2,22 +2,12 @@
 import { Suspense } from "react";
 import CarouselClient from "@/components/CarouselClient";
 import { GET_PAGE_IMAGE_AND_CONTENT } from "@/lib/queries";
+import { PRODUCTION_SLUGS } from "@/lib/productions";
 import client from "../../apollo-client";
 
 async function getProductionsData() {
-  const theatreProductionPages = [
-    "wish-you-were-here",
-    "daytime-deewane",
-    "habibti-driver",
-    "great-expectations",
-    "i-am-lysistrata",
-    "trust",
-    "attempts-on-her-life",
-    "darknet",
-  ];
-
   const data = await Promise.all(
-    theatreProductionPages.map(async (pageSlug) => {
+    PRODUCTION_SLUGS.map(async (pageSlug) => {
       const { data } = await client.query({
         query: GET_PAGE_IMAGE_AND_CONTENT,
         variables: { id: pageSlug },

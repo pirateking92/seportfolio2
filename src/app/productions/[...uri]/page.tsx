@@ -5,6 +5,7 @@ import {
   GET_PAGE_CAROUSEL_ITEMS,
   GET_PAGE_IMAGE_AND_CONTENT,
 } from "@/lib/queries";
+import { PRODUCTION_SLUGS } from "@/lib/productions";
 import SmokeFadeIn from "@/components/SmokeFadeIn";
 import {
   Carousel,
@@ -21,7 +22,7 @@ export const dynamic = "force-static";
 export const revalidate = 3600;
 
 export async function generateStaticParams() {
-  return [{ uri: ["wish-you-were-here"] }];
+  return PRODUCTION_SLUGS.map((slug) => ({ uri: [slug] }));
 }
 
 export async function generateMetadata(props: {

@@ -11,12 +11,6 @@ interface ProductionsListProps {
 export default function ProductionsList({ initialData }: ProductionsListProps) {
   const [hoveredItem, setHoveredItem] = useState<string | null>(null);
 
-  // Add this to debug - remove after fixing
-  console.log(
-    "Productions order:",
-    initialData.map((p) => p.title)
-  );
-
   const imagePositions = {
     "I Am Lysistrata": "object-[50%_25%]",
     Trust: "object-[50%_30%]",
@@ -40,7 +34,6 @@ export default function ProductionsList({ initialData }: ProductionsListProps) {
                 image={page.showInGallery.mainImage.node}
                 alt={page.title}
                 fill
-                priority={index < 3}
                 sizes="100vw"
                 className={`object-cover transition-opacity duration-500 
                   ${hoveredItem === page.title ? "opacity-70" : "opacity-0"}

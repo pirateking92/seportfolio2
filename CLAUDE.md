@@ -37,6 +37,9 @@ build time.
 - `src/app/page.tsx` — home page. Server component; fetches the production list from
   WordPress and renders `CarouselClient` (Embla autoplay carousel of production images).
 - `src/app/productions/[...uri]/page.tsx` — individual production pages (dynamic catch-all).
+- `src/lib/productions.ts` — slugs of the productions shown on the site, in display order. Used
+  by the home page, the productions list and `generateStaticParams` (so each is prebuilt); add
+  new productions here.
 - `src/app/{about,contact,cv}/` — static-ish routes.
 - **CV page:** the WordPress CV is free-form `<p>` HTML. `src/lib/parseCV.ts` (run
   server-side in `src/app/cv/page.tsx`) turns it into sections → year subheadings → rows of
@@ -105,6 +108,12 @@ Fix:
    Cache" UNCHECKED**. Clean build → matching hashes → fonts fixed.
 2. **Prevent recurrence** (so the daily cron rebuild stays clean): set the project env var
    **`VERCEL_FORCE_NO_BUILD_CACHE=1`** (Production). Slightly slower builds; fine for this site.
+
+### Intermittent build failure in `next/font`
+
+`TypeError: Cannot read properties of null (reading '1')` in `@next/font/.../loader.js` means
+Google Fonts returned a font URL without a file extension. It's intermittent and not caused by
+our code (the same parsing is in Next 15.0.7 and 15.5.29); re-run the build.
 
 ## Layout / mobile background
 

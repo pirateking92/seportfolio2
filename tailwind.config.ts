@@ -2,8 +2,6 @@
 module.exports = {
     darkMode: ["class"],
     content: [
-    "./node_modules/flowbite/**/*.js",
-    "./node_modules/flowbite-react/lib/**/*.js",
     "./src/app/**/*.{js,ts,jsx,tsx}",
     "./src/components/**/*.{js,ts,jsx,tsx}",
   ],

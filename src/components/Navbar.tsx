@@ -1,8 +1,7 @@
 "use client";
 import Link from "next/link";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 import NavLink from "./NavLink";
-import { gsap } from "gsap";
 import AnimatedDropdownMenu from "./AnimatedDropdownMenu";
 import GradualSpacing from "./ui/gradual-spacing";
 
@@ -20,11 +19,9 @@ const navLinks: NavLink[] = [
 ];
 
 const Navbar = () => {
-  const [navbarOpen, setNavbarOpen] = useState(false);
   const navbarRef = useRef<HTMLElement>(null);
-  const menuRef = useRef<HTMLDivElement>(null);
   const lastScrollY = useRef(0);
-  const animation = useRef<GSAPTween | null>(null);
+  const animation = useRef<Animation | null>(null);
   const animationFrameId = useRef<number | null>(null); // Properly typed for requestAnimationFrame
 
   useEffect(() => {
@@ -32,6 +29,19 @@ const Navbar = () => {
     if (navbarRef.current) {
       navbarRef.current.style.opacity = "1";
     }
+
+    // Fade from the current opacity, replacing any fade already in progress
+    const fadeTo = (opacity: number, easing: string) => {
+      const nav = navbarRef.current;
+      if (!nav) return;
+      const from = getComputedStyle(nav).opacity;
+      animation.current?.cancel();
+      nav.style.opacity = String(opacity);
+      animation.current = nav.animate([{ opacity: from }, { opacity }], {
+        duration: 300,
+        easing,
+      });
+    };
 
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
@@ -41,26 +51,13 @@ const Navbar = () => {
         return;
       }
 
-      // Kill any existing animation to prevent conflicts
-      if (animation.current) {
-        animation.current.kill();
-      }
-
       // Scrolling up
       if (currentScrollY < lastScrollY.current) {
-        animation.current = gsap.to(navbarRef.current, {
-          opacity: 1,
-          duration: 0.3,
-          ease: "power2.out",
-        });
+        fadeTo(1, "cubic-bezier(0.33, 1, 0.68, 1)"); // ease-out cubic
       }
       // Scrolling down and not at the top of the page
       else if (currentScrollY > 0) {
-        animation.current = gsap.to(navbarRef.current, {
-          opacity: 0,
-          duration: 0.3,
-          ease: "power2.in",
-        });
+        fadeTo(0, "cubic-bezier(0.32, 0, 0.67, 0)"); // ease-in cubic
       }
 
       lastScrollY.current = currentScrollY;
@@ -87,26 +84,9 @@ const Navbar = () => {
       if (animationFrameId.current !== null) {
         window.cancelAnimationFrame(animationFrameId.current);
       }
-      // Kill any existing GSAP animation
-      if (animation.current) {
-        animation.current.kill();
-      }
+      animation.current?.cancel();
     };
   }, []);
-
-  // Menu animation effect for mobile menu
-  useEffect(() => {
-    const menuAnimation = gsap.to(menuRef.current, {
-      height: navbarOpen ? "auto" : 0,
-      opacity: navbarOpen ? 1 : 0,
-      duration: navbarOpen ? 0.5 : 0.4,
-      ease: navbarOpen ? "power2.out" : "power2.in",
-    });
-
-    return () => {
-      menuAnimation.kill();
-    };
-  }, [navbarOpen]);
 
   return (
     <nav

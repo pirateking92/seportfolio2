@@ -1,5 +1,6 @@
 import ProductionsList from "@/components/ProductionsList";
 import { GET_PAGE_IMAGE_AND_CONTENT } from "@/lib/queries";
+import { PRODUCTION_SLUGS } from "@/lib/productions";
 import client from "../../../apollo-client";
 import { Metadata } from "next";
 import { Suspense } from "react";
@@ -19,20 +20,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 async function getProductionsData() {
-  const theatreProductionPages = [
-    "wish-you-were-here",
-    "daytime-deewane",
-    "habibti-driver",
-    "great-expectations",
-    "i-am-lysistrata",
-    "trust",
-    "attempts-on-her-life",
-    "darknet",
-  ];
-
   try {
     const data = await Promise.all(
-      theatreProductionPages.map(async (pageSlug) => {
+      PRODUCTION_SLUGS.map(async (pageSlug) => {
         const { data } = await client.query({
           query: GET_PAGE_IMAGE_AND_CONTENT,
           variables: { id: pageSlug },
