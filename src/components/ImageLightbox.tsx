@@ -2,18 +2,16 @@
 
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
-import Image from "next/image";
+import WPImage, { type WPImageData } from "@/components/WPImage";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 
 interface ImageLightboxProps {
-  imageUrl: string;
   index: number;
-  allImages: string[];
+  allImages: WPImageData[];
   children: React.ReactNode;
 }
 
 export default function ImageLightbox({
-  imageUrl,
   index,
   allImages,
   children,
@@ -99,10 +97,11 @@ export default function ImageLightbox({
         className="relative max-w-full max-h-[85vh] w-full h-full"
         onClick={(e) => e.stopPropagation()}
       >
-        <Image
-          src={allImages[currentIndex]}
+        <WPImage
+          image={allImages[currentIndex]}
           alt={`Image ${currentIndex + 1}`}
           fill
+          loading="eager"
           className="object-contain"
           sizes="95vw"
         />

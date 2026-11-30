@@ -2,7 +2,7 @@
 "use-client";
 
 import SmokeFadeIn from "./SmokeFadeIn";
-import Image from "next/image";
+import WPImage from "./WPImage";
 
 // interface AboutProps {
 //   title: string;
@@ -17,13 +17,14 @@ function AboutSection({ title, content, profilePicture }) {
       <div className="container mx-auto px-4">
         <div className="flex flex-col lg:flex-row lg:items-start lg:space-x-8">
           {/* Profile Picture */}
-          {profilePicture && (
+          {profilePicture.sourceUrl && (
             <div className="flex justify-center items-center mb-16 ">
-              <Image
-                src={profilePicture}
+              <WPImage
+                image={profilePicture}
                 alt="Profile Picture"
                 height={600}
                 width={400}
+                sizes="400px"
                 className="rounded-xl"
               />
             </div>

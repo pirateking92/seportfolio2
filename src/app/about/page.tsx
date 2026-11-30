@@ -8,6 +8,7 @@ async function getPageData() {
   const profilePicture = aboutData.page.profilePicture?.profilePicture
     ?.node || {
     sourceUrl: "",
+    srcSet: "",
     altText: "",
     id: "",
   };
@@ -25,7 +26,7 @@ export default async function AboutPage() {
   return (
     <div className="mb-12 sm:mb-16 pt-24">
       <AboutSection
-        profilePicture={profilePicture.sourceUrl}
+        profilePicture={profilePicture}
         title={title}
         content={content}
       />

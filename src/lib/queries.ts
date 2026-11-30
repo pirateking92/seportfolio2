@@ -27,6 +27,7 @@ export const GET_ABOUT_PAGE = gql`
         profilePicture {
           node {
             sourceUrl
+            srcSet
             altText
             id
           }
@@ -41,6 +42,7 @@ export const GET_PAGE_CAROUSEL_ITEMS = gql`
       edges {
         node {
           sourceUrl
+          srcSet
         }
       }
     }
@@ -114,6 +116,7 @@ export const GET_PAGE_IMAGE_AND_CONTENT = gql`
         mainImage {
           node {
             sourceUrl
+            srcSet
           }
         }
       }
