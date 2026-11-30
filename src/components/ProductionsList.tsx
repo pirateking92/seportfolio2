@@ -1,7 +1,7 @@
 // ProductionsList.tsx
 "use client";
 import { useState } from "react";
-import Image from "next/image";
+import WPImage from "@/components/WPImage";
 import Link from "next/link";
 
 interface ProductionsListProps {
@@ -36,8 +36,8 @@ export default function ProductionsList({ initialData }: ProductionsListProps) {
             onMouseLeave={() => setHoveredItem(null)}
           >
             <div className="absolute inset-0 z-10">
-              <Image
-                src={page.showInGallery.mainImage.node.sourceUrl}
+              <WPImage
+                image={page.showInGallery.mainImage.node}
                 alt={page.title}
                 fill
                 priority={index < 3}

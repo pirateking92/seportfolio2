@@ -13,7 +13,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-import Image from "next/image";
+import WPImage, { type WPImageData } from "@/components/WPImage";
 import type { Metadata } from "next";
 import ImageLightbox from "@/components/ImageLightbox";
 
@@ -87,7 +87,7 @@ const getPageData = async (uri: string) => {
       uri: pageResult.data.page.uri,
       imageData: pageResult.data.page.showInGallery.mainImage.node.sourceUrl,
       carouselImages: carouselResult.data.mediaItems.edges.map(
-        (edge: { node: { sourceUrl: string } }) => edge.node.sourceUrl
+        (edge: { node: WPImageData }) => edge.node
       ),
     };
   } catch (error) {
@@ -170,7 +170,7 @@ export default async function ProductionPage(props: {
               className="w-full h-full pt-24 justify justify-center items-center"
             >
               <CarouselContent className="-ml-1">
-                {pageData.carouselImages.map((imageUrl, index) => {
+                {pageData.carouselImages.map((image, index) => {
                   const styles = imageStyles[pageData.pageTitle]?.[index];
 
                   return (
@@ -181,7 +181,6 @@ export default async function ProductionPage(props: {
                       }`}
                     >
                       <ImageLightbox
-                        imageUrl={imageUrl}
                         index={index}
                         allImages={pageData.carouselImages}
                       >
@@ -192,8 +191,8 @@ export default async function ProductionPage(props: {
                         >
                           <CardContent className="h-full w-full flex items-center justify-center p-0">
                             <div className="h-full w-full flex items-center justify-center">
-                              <Image
-                                src={imageUrl}
+                              <WPImage
+                                image={image}
                                 alt={`Carousel image ${index + 1}`}
                                 height={600}
                                 width={600}
@@ -208,8 +207,6 @@ export default async function ProductionPage(props: {
                                   styles?.position ||
                                   "object-cover object-center"
                                 }
-                                placeholder="blur"
-                                blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAhEAACAQMDBQAAAAAAAAAAAAABAgMABAUGIWGRkqGx0f/EABUBAQEAAAAAAAAAAAAAAAAAAAMF/8QAGhEAAgIDAAAAAAAAAAAAAAAAAAECEgMRkf/aAAwDAQACEQMRAD8AltJagyeH0AthI5xdrLcNM91BF5pX2HaH9bcfaSXWGaRmknyEkJHrms6dAiz36ags2mEohd8v/9k="
                               />
                             </div>
                           </CardContent>

@@ -33,8 +33,7 @@ build time.
 ## Architecture / key files
 
 - `src/app/layout.tsx` — root layout. Defines fonts via `next/font/google`, wraps the app
-  in `LenisScrollProvider` (smooth scroll), renders `Navbar` / `main` / `Footer`, and
-  preloads the first production image.
+  in `LenisScrollProvider` (smooth scroll), and renders `Navbar` / `main` / `Footer`.
 - `src/app/page.tsx` — home page. Server component; fetches the production list from
   WordPress and renders `CarouselClient` (Embla autoplay carousel of production images).
 - `src/app/productions/[...uri]/page.tsx` — individual production pages (dynamic catch-all).
@@ -48,6 +47,11 @@ build time.
   back to a full-width row, so nothing is dropped — tweak the parser if Sepy's formatting changes.
 - `src/lib/queries.ts` — GraphQL queries (e.g. `GET_PAGE_IMAGE_AND_CONTENT`).
 - `apollo-client.ts` (repo root) — Apollo client pointed at the WordPress GraphQL endpoint.
+- **Images:** use `src/components/WPImage.tsx` for WordPress images, not `next/image`. It uses
+  the resized copies WordPress generates (GraphQL `srcSet`), so query `srcSet` alongside
+  `sourceUrl`. `images.unoptimized` is set in `next.config.js` because the site exceeded
+  Vercel's Hobby image-transformation quota (uncached images returned 402). `priority` on
+  `WPImage` preloads the image.
 - `src/components/` — UI. `ui/` holds shadcn-style primitives (carousel, etc.).
 - Content from WordPress is injected via `dangerouslySetInnerHTML` (e.g. `PageContent.tsx`,
   `AboutSection.tsx`) and styled with Tailwind Typography (`prose`).
@@ -114,7 +118,8 @@ plus `100vh` is the usual culprit.
 ## Conventions
 
 - Path alias `@/` → `src/` (see `tsconfig.json`).
-- `next.config.js` uses `trailingSlash: true` and whitelists remote image hosts
-  (`cms.sepybaghaei.co.uk`, `secure.gravatar.com`) — add new image hosts there.
+- `next.config.js` uses `trailingSlash: true` and lists remote image hosts
+  (`cms.sepybaghaei.co.uk`, `secure.gravatar.com`), which only matter if image optimization is
+  turned back on.
 - Tailwind config is `tailwind.config.ts`; global CSS + CSS vars (shadcn tokens, gradient
   utility, font defaults) live in `src/app/globals.css`.

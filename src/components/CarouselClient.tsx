@@ -1,6 +1,6 @@
 "use client";
 import Autoplay from "embla-carousel-autoplay";
-import Image from "next/image";
+import WPImage from "@/components/WPImage";
 import Link from "next/link";
 import {
   Carousel,
@@ -36,8 +36,8 @@ export default function CarouselClient({ initialData }) {
                 className="block w-full h-full group"
               >
                 <div className="relative w-full h-full transition-transform duration-300 group-hover:scale-95">
-                  <Image
-                    src={page.showInGallery.mainImage.node.sourceUrl}
+                  <WPImage
+                    image={page.showInGallery.mainImage.node}
                     alt={page.title}
                     className={`object-cover rounded-lg ${
                       pathname === "/productions/i-am-lysistrata/"
@@ -47,7 +47,6 @@ export default function CarouselClient({ initialData }) {
                     fill
                     priority={index === 0}
                     sizes="100vw"
-                    loading={index === 0 ? "eager" : "lazy"}
                   />
                   <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-50 flex items-center justify-center transition-all duration-300">
                     <div className="text-white text-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300">
